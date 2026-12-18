@@ -10,6 +10,8 @@ A relational PHP & MySQL CRUD web application for managing warehouses, product c
 ![Version](https://img.shields.io/badge/Version-2.0.0-0ea5e9?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-MIT-10b981?style=for-the-badge)
 
+**Language / زبان:** [English](#english-documentation) | [فارسی](#مستندات-فارسی)
+
 ---
 
 ## Visual Showcase
@@ -33,7 +35,11 @@ Clicking the animated `welcome` dock flips each tile to reveal direct navigation
 
 ---
 
-## Overview & Key Features
+<a id="english-documentation"></a>
+
+## English Documentation
+
+### Overview & Key Features
 
 `warehouse-mgr` was built around a normalized relational database schema (`person`, `employe`, `customer`, `warehouse`, `category`, `product`, `order`, and `include`) and modernized with clean modular PHP, strict security controls, and a responsive RTL interface:
 
@@ -49,9 +55,7 @@ Clicking the animated `welcome` dock flips each tile to reveal direct navigation
 - **Environment-Driven Configuration:** Zero hardcoded secrets—database settings load from `.env` (with `.env.example` provided).
 - **Responsive RTL Persian UI:** Shared layout with top module navigation, CSS Grid forms, scrollable tables, status/tier badges, and keyboard-accessible (`Esc`) edit modals.
 
----
-
-## Tech Stack
+### Tech Stack
 
 | Layer | Technology |
 | :--- | :--- |
@@ -60,16 +64,14 @@ Clicking the animated `welcome` dock flips each tile to reveal direct navigation
 | **Frontend** | HTML5, CSS3 (CSS Grid, Flexbox, Conic Gradients), Vanilla JavaScript (ES6+) |
 | **Typography & Icons** | Google Fonts (`Vazirmatn`, `Poppins`), Font Awesome 6 |
 
----
+### Getting Started
 
-## Getting Started
-
-### Prerequisites
+#### Prerequisites
 
 - **PHP 8.1+** (tested on **PHP 8.3.6**) with the `mysqli` extension enabled
 - **MySQL 8.0+** (or compatible MariaDB server)
 
-### Installation & Setup
+#### Installation & Setup
 
 1. **Clone the repository**
    ```bash
@@ -105,18 +107,88 @@ Clicking the animated `welcome` dock flips each tile to reveal direct navigation
    ```
    Then open [`http://127.0.0.1:8080`](http://127.0.0.1:8080) in your browser.
 
----
+### Usage & Database Design
 
-## Usage & Database Design
-
-### Typical Workflow
+#### Typical Workflow
 1. **Persons (`pages/person.php`):** Register individuals using their 10-digit National ID, contact phone (`09...`), and email.
 2. **Employees & Customers (`pages/employee.php`, `pages/customer.php`):** Assign registered persons as warehouse employees (with role, salary, and assigned warehouse) or customers (with address and tier such as `سطح طلایی` or `vip`).
 3. **Categories & Warehouses (`pages/category.php`, `pages/warehouse.php`):** Define product categories and storage warehouses with capacity and location.
 4. **Products (`pages/product.php`):** Add inventory products linked to a category and warehouse.
 5. **Orders (`pages/order.php`):** Create orders for a customer with date, status (`موفق`, `نامعلوم`, `ناموفق`), and one or more selected products; edit existing orders and line items via the modal.
 
-### Entity-Relationship Diagram
+---
+
+<a id="مستندات-فارسی"></a>
+
+<div dir="rtl">
+
+## مستندات فارسی
+
+### معرفی و ویژگی‌های کلیدی
+
+**`warehouse-mgr`** یک سامانه تحت وب مبتنی بر **PHP و MySQL** برای مدیریت یکپارچه انبارها، دسته‌بندی‌ها، محصولات، سفارشات، مشتریان، کارمندان و اطلاعات اشخاص است که بر پایه یک پایگاه داده رابطه‌ای نرمال‌شده و Stored Procedureهای MySQL طراحی و پیاده‌سازی شده است:
+
+- **۷ ماژول کامل CRUD:** امکان ثبت، مشاهده، ویرایش و حذف برای بخش‌های اشخاص، کارمندان، مشتریان، انبارها، دسته‌بندی‌ها، محصولات و سفارشات.
+- **لایه داده مبتنی بر Stored Procedure:** تمامی عملیات خواندن و نوشتن در پایگاه داده از طریق ۳۰ پروسیجر پارامتری MySQL و مدیریت صحیح خروجی‌ها (`more_results` / `next_result`) انجام می‌شود.
+- **مدیریت تراکنشی سفارشات چندمحصولی:** ثبت، ویرایش و حذف سفارشات در قالب تراکنش‌های MySQL (`beginTransaction` / `commit` / `rollback`) روی جداول `order` و `include` همراه با محاسبه خودکار مبلغ کل انجام می‌گیرد.
+- **امنیت و پایداری:**
+  - محافظت **CSRF** مبتنی بر نشست (`Session`) در تمام فرم‌های `POST`.
+  - استفاده از **Prepared Statements** در تمامی کوئری‌ها و پروسیجرها.
+  - جلوگیری از **XSS** با رمزگذاری امن خروجی‌های HTML و ویژگی‌های `data-*`.
+  - الگوی **Post/Redirect/Get (PRG)** همراه با پیام‌های وضعیت موقت (Flash Alerts) برای جلوگیری از ثبت تکراری فرم هنگام رفرش صفحه.
+  - اعتبارسنجی سمت سرور (کد ملی ۱۰ رقمی، شماره موبایل `09xxxxxxxxx`، ایمیل معتبر و مقادیر عددی) به همراه نمایش خطاهای فارسی خوانا برای محدودیت‌های پایگاه داده.
+- **تنظیمات مبتنی بر متغیرهای محیطی:** بدون اطلاعات حساس هاردکدشده؛ تنظیمات اتصال از فایل `.env` خوانده می‌شود (همراه با الگوی `.env.example`).
+- **رابط کاربری فارسی و راست‌به‌چپ (RTL):** طراحی واکنش‌گرا با فونت `Vazirmatn`، نوار ناوبری سریع بین بخش‌ها، جداول اسکرول‌پذیر، نشانگرهای وضعیت و پنجره‌های ویرایش (Modal).
+
+### تکنولوژی‌های استفاده‌شده
+
+- **بک‌اند:** PHP 8.3+ (`mysqli`، توابع ماژولار، CSRF و PRG)
+- **پایگاه داده:** MySQL 8.0 (موتور InnoDB، پشتیبانی کامل `utf8mb4`، کلیدهای خارجی آبشاری و ۳۰ Stored Procedure)
+- **فرانت‌اند:** HTML5، CSS3 (Grid و Flexbox)، JavaScript (ES6+)، فونت‌های `Vazirmatn` و `Poppins` و آیکون‌های Font Awesome 6
+
+### پیش‌نیازها و راهنمای راه‌اندازی محلی
+
+1. **پیش‌نیازها:**
+   - **PHP 8.1 یا بالاتر** (آزمایش‌شده روی PHP 8.3.6) با افزونه فعال `mysqli`
+   - **MySQL 8.0 یا بالاتر**
+
+2. **دریافت مخزن:**
+   ```bash
+   git clone https://github.com/eh3anm/warehouse-mgr.git
+   cd warehouse-mgr
+   ```
+
+3. **ایمپورت ساختار پایگاه داده و داده‌های نمونه:**
+   ```bash
+   mysql -u root -p < database/database.sql
+   ```
+   این دستور پایگاه داده `warehouse_mgr` را به همراه ۸ جدول رابطه‌ای، داده‌های نمونه و تمامی Stored Procedureها ایجاد می‌کند.
+
+4. **تنظیم فایل `.env`:**
+   ```bash
+   cp .env.example .env
+   ```
+   سپس مقادیر اتصال به MySQL (`DB_HOST`، `DB_PORT`، `DB_NAME`، `DB_USER`، `DB_PASS`) را در فایل `.env` ویرایش کنید.
+
+5. **اجرای پروژه:**
+   ```bash
+   php -S 127.0.0.1:8080
+   ```
+   سپس آدرس `http://127.0.0.1:8080` را در مرورگر باز کنید.
+
+### روال کار با سامانه
+
+1. **اشخاص (`pages/person.php`):** ابتدا مشخصات فردی شامل کد ملی ۱۰ رقمی، شماره تماس و ایمیل را ثبت کنید.
+2. **کارمندان و مشتریان (`pages/employee.php` و `pages/customer.php`):** اشخاص ثبت‌شده را به‌عنوان کارمند انبار (با سمت و حقوق) یا مشتری (با آدرس و سطح عضویت) تعریف کنید.
+3. **دسته‌بندی‌ها و انبارها (`pages/category.php` و `pages/warehouse.php`):** گروه‌های کالایی و انبارها را با ظرفیت و موقعیت مکانی ایجاد کنید.
+4. **محصولات (`pages/product.php`):** کالاها را با قیمت و اتصال به دسته‌بندی و انبار ثبت کنید.
+5. **سفارشات (`pages/order.php`):** برای هر مشتری سفارش ثبت کنید، وضعیت آن را مشخص نمایید و یک یا چند محصول را به سفارش اضافه یا در پنجره ویرایش به‌روزرسانی کنید.
+
+</div>
+
+---
+
+## Entity-Relationship Diagram
 
 ![Entity-Relationship Diagram](docs/ER.png)
 
@@ -160,7 +232,7 @@ warehouse-mgr/
 ├── .gitignore                       # Git ignore rules (.env, vendor, logs, IDE files)
 ├── index.php                        # Animated welcome hub entry point
 ├── LICENSE                          # MIT License
-└── README.md                        # Project documentation
+└── README.md                        # Bilingual (English & Persian) documentation
 ```
 
 ---
@@ -168,4 +240,4 @@ warehouse-mgr/
 ## License & Author
 
 - **License:** Distributed under the [MIT License](LICENSE).
-- **Author:** [Ehsan Khodadust (@eh3anm)](https://github.com/eh3anm)
+- **Author / نویسنده:** [Ehsan Khodadust (@eh3anm)](https://github.com/eh3anm)
